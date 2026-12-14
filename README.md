@@ -1,5 +1,7 @@
 # GENESIS-1000 — The Interstellar Generation Ship Project
 
+**Live site:** https://shoiabgoku.github.io/Genesis-1000/ (the `site/` folder, published by `.github/workflows/pages.yml` on every push to `main`).
+
 A design study for a self-sustaining ship that carries 1,000 people from the solar system to Proxima Centauri b, one way, over about eight generations. The design is built from a single engineering model: every number on the website, in the drawings, in the 3D model and in the report comes from one Python engine and one data file.
 
 **Baseline:** 8.60 Mt at departure, 2.18 Mt on arrival, 242-year trip at 0.02 c, 4.87 km long, two counter-rotating 467 m rings at 2.00 rpm giving 1.00 g, 5 mSv per year behind 6 m of water, 21.6 MWe of fission power. The habitat uses demonstrated technology at an unprecedented scale. The D-³He fusion engine is speculative (TRL 1-2), and the 3.7 Mt of helium-3 it needs is not obtainable today. See [docs/FEASIBILITY.md](docs/FEASIBILITY.md).
