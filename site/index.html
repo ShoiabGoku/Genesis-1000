@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GENESIS-1000 — The Interstellar Generation Ship Project</title>
+<meta name="claude:search" content="Engineering study of a generation starship that carries 1,000 people to Proxima Centauri b over about 240 years: twin counter-rotating habitat rings, water radiation shield, crop-based life support and a fusion engine. Includes an interactive to-scale 3D model with cutaways and exploded view, 15 dimensioned technical drawings, a live mass and trip-time dashboard, and every calculation sheet. Dark technical interface, like a spacecraft design review or a mission design document.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#overview"><svg viewBox="0 0 40 20" aria-hidden="true"><ellipse cx="11" cy="10" rx="3" ry="8"/><ellipse cx="20" cy="10" rx="3" ry="8"/><path d="M2 10h36M31 6l7 4-7 4"/></svg><span>GENESIS-1000</span></a>
+  <span class="here" id="here">Mission overview</span>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Sections</button>
+</header>
+
+<div class="shell">
+<nav id="nav" aria-label="Sections">
+  <p class="grp">Mission</p>
+  <a href="#overview">Mission overview</a>
+  <a href="#dashboard">Mission dashboard</a>
+  <a href="#timeline">Mission timeline</a>
+  <a href="#destination">Destination and arrival</a>
+  <p class="grp">Spacecraft</p>
+  <a href="#architecture">Spacecraft architecture</a>
+  <a href="#model">Interactive 3D model</a>
+  <a href="#drawings">2D technical drawings</a>
+  <a href="#structure">Structural engineering</a>
+  <p class="grp">People</p>
+  <a href="#gravity">Artificial gravity</a>
+  <a href="#habitation">Human habitation</a>
+  <a href="#agriculture">Agriculture and food</a>
+  <p class="grp">Systems</p>
+  <a href="#life-support">Life support</a>
+  <a href="#water">Water management</a>
+  <a href="#waste">Waste and recycling</a>
+  <a href="#radiation">Radiation protection</a>
+  <a href="#thermal">Thermal management</a>
+  <a href="#energy">Energy systems</a>
+  <a href="#propulsion">Propulsion</a>
+  <a href="#manufacturing">Manufacturing and maintenance</a>
+  <p class="grp">Engineering record</p>
+  <a href="#calculations">Engineering calculations</a>
+  <a href="#decisions">Decision log</a>
+  <a href="#risks">Risks and limitations</a>
+</nav>
+
+<main id="main">
+<p class="loading" id="loading">Loading the design data…</p>
+
+<!-- ============================================================ OVERVIEW -->
+<section data-route="overview" hidden>
+  <div class="hero">
+    <h1>GENESIS-1000</h1>
+    <p class="deck">A generation ship for 1,000 people to Proxima Centauri b. The design closes on paper: <b data-k="M0"></b> at departure, <b data-k="trip"></b> in flight, about <b data-k="gens"></b> generations. The habitat is built from technology that exists today; the engine is not.</p>
+  </div>
+  <figure class="shipfig" id="ov-ship" aria-label="Side elevation of the ship drawn to scale from the design data"></figure>
+  <p class="cap">Side elevation to true scale, <b data-k="L"></b> long. Point at a module for its mass; select it to open its section. The orange sheets are the engine's waste-heat radiators, which only work while the engine burns.</p>
+  <div class="stats" id="ov-stats"></div>
+
+  <h2>What the numbers say</h2>
+  <div class="cols">
+    <div>
+      <h3>Interstellar travel is first a shielding problem</h3>
+      <p>Cosmic rays at tens of GeV per nucleon need about <b data-k="sigma"></b> of shield to hold a lifetime dose to <b data-k="dose"></b>. That is <b data-k="tw"></b> of water around every habitable tube and <b data-k="shieldPct"></b> of the ship's dry mass.</p>
+    </div>
+    <div>
+      <h3>Then a propulsion problem</h3>
+      <p>Every tonne that arrives needs <b data-k="mrNeed"></b> of fusion fuel. Burning <b data-k="Mp"></b> of deuterium and helium-3 releases <b data-k="Ejet"></b> of jet energy. Neither the engine nor <b data-k="He3"></b> of helium-3 exists.</p>
+    </div>
+    <div>
+      <h3>1,000 people is enough only with management</h3>
+      <p>The effective population size is <b data-k="Ne"></b>, just above the long-term threshold of 500, and only because family sizes are equalised. A cryopreserved gamete and embryo bank adds new genomes every generation.</p>
+    </div>
+    <div>
+      <h3>Food is the largest power load</h3>
+      <p>Crops need <b data-k="Acrop"></b> of lit growing area and draw <b data-k="Plight"></b> of the ship's <b data-k="Pavg"></b>. Plants are also the main air system: they make <b data-k="O2pl"></b> of oxygen a day.</p>
+    </div>
+  </div>
+
+  <h2>Readiness of the technology</h2>
+  <p class="lead">Each technology is rated by what has actually been shown, not by what this design needs. The habitat side is mostly demonstrated; propulsion is not.</p>
+  <div class="trl3" id="ov-trl"></div>
+
+  <h2>Mission profile</h2>
+  <div class="chart" id="ov-profile" style="--h:240px"></div>
+  <p class="cap">Speed over the trip for the baseline: <b data-k="tb"></b> of acceleration to <b data-k="v"></b>, a coast, then <b data-k="tb"></b> of braking into orbit at Proxima.</p>
+</section>
+
+<!-- ============================================================ DASHBOARD -->
+<section data-route="dashboard" hidden>
+  <h1>Mission dashboard</h1>
+  <p class="lead">Move a design parameter and the full mass closure reruns: shield build-up, ring structure and belts, the two-burn rocket equation, the engine's standoff and radiators, the tank farm and the trajectory. The browser model is a line-for-line copy of the Python engine and matches it at every sensitivity point (checked by <code>verify/check_js.mjs</code>).</p>
+  <div class="dash">
+    <div class="panel ctrls" id="db-ctrls"></div>
+    <div class="dash-out">
+      <div class="stats big" id="db-out"></div>
+      <div class="panel">
+        <h3>Where the departure mass goes</h3>
+        <div id="db-stack"></div>
+      </div>
+      <div class="panel">
+        <h3>Departure mass and trip time against cruise speed</h3>
+        <div class="chart" id="db-curve" style="--h:250px"></div>
+        <p class="cap">Solid: departure mass. Dashed: trip time. The dot is the current design. Past about 0.03 c the rocket equation runs away.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2>Ship systems at the baseline</h2>
+  <div class="sysgrid" id="db-sys"></div>
+</section>
+
+<!-- ============================================================ TIMELINE -->
+<section data-route="timeline" hidden>
+  <h1>Mission timeline</h1>
+  <p class="lead">Departure is year 0. The programme before it is as long as the flight is short of its first century: fusion and fission demonstrators, outer-planet helium-3 mining and a ten-year sealed rehearsal with the full population in the solar system, where a failing ecosystem or society can still be rescued.</p>
+  <div class="gantt" id="tl-gantt"></div>
+  <h2>Development roadmap</h2>
+  <div id="tl-road"></div>
+  <div class="sheets" data-sheets="TML-01"></div>
+</section>
+
+<!-- ============================================================ DESTINATION -->
+<section data-route="destination" hidden>
+  <h1>Destination and arrival</h1>
+  <p class="lead">Proxima Centauri b is the nearest known planet in a habitable zone, <b data-k="dist"></b> away. It receives <b data-k="instel"></b> of Earth's sunlight but orbits a flaring red dwarf, and nobody knows whether it has an atmosphere. The ship is therefore designed to stay a permanent home if the answer is no.</p>
+  <div class="stats" id="ds-stats"></div>
+  <h2>Arrival and reconnaissance</h2>
+  <p>Reconnaissance starts decades before arrival with telescopes on the ship, continues with orbiters and entry probes from the forward hangar, and ends with a decision point. Planetary protection rules: if Proxima b has life, landers are sterilised and people stay in orbit until the biology is understood.</p>
+  <div id="ds-phases"></div>
+  <div class="sheets" data-sheets="DST-01 ARR-01 PRP-04"></div>
+</section>
+
+<!-- ============================================================ ARCHITECTURE -->
+<section data-route="architecture" hidden>
+  <h1>Spacecraft architecture</h1>
+  <p class="lead">Two tori spin in opposite directions on a fixed central spine: a residential ring and an agricultural ring, each a complete refuge for the whole population. The spine carries everything that must not spin: docking, command, workshops, power and propulsion. The ship is long because the engine has to be <b data-k="Ls"></b> behind a shadow shield, not because anything else needs the room.</p>
+  <figure class="shipfig tall" id="ar-ship" aria-label="Station diagram of the ship"></figure>
+  <div class="scroll"><table class="data" id="ar-stations"></table></div>
+
+  <h2>Configuration trade</h2>
+  <p>Five layouts were scored on shield mass, refuge, angular-momentum balance, gravity quality, maintenance, biosecurity and growth. A single large torus is lightest, but twin tori buy a complete second refuge and separate crop and human air for <b data-k="cfgPenalty"></b> of extra shield.</p>
+  <div class="bars" id="ar-trade"></div>
+
+  <h2>Dry mass by category</h2>
+  <div class="bars" id="ar-mass"></div>
+  <h2>What drives the departure mass</h2>
+  <p>Each bar shows departure mass at the low and high end of a parameter's plausible range, with everything else at the baseline.</p>
+  <div class="tornado" id="ar-tornado"></div>
+  <div class="sheets" data-sheets="CFG-01 MAS-01 MAS-02 HAB-01"></div>
+</section>
+
+<!-- ============================================================ 3D MODEL -->
+<section data-route="model" hidden class="wide">
+  <h1>Interactive 3D model</h1>
+  <p class="lead">Every mesh is generated from the same geometry block as the drawings and the mass budget, so the model is the baseline design at true proportion. Drag to orbit, scroll or pinch to zoom, right-drag or two-finger drag to pan. Select a module for its mass and its section.</p>
+  <div class="viewbar" id="v-views" role="toolbar" aria-label="Preset views"></div>
+  <div class="v3d-wrap">
+    <div class="v3d" id="v3d"><p class="v3d-msg" id="v3d-msg">Loading the 3D engine…</p></div>
+    <aside class="v-side">
+      <div class="panel" id="v-info"><h3 id="v-title">Complete spacecraft exterior</h3><p id="v-desc"></p></div>
+      <div class="panel">
+        <h3>Display</h3>
+        <div class="toggles">
+          <label><input type="checkbox" id="v-cut"> Cutaway</label>
+          <label><input type="checkbox" id="v-spin" checked> Rings spinning</label>
+          <label><input type="checkbox" id="v-fast"> Spin ×10</label>
+          <label><input type="checkbox" id="v-burn" checked> Engine burning</label>
+          <label><input type="checkbox" id="v-labels" checked> Labels</label>
+          <label><input type="checkbox" id="v-cone"> Shadow cone</label>
+        </div>
+        <label class="slider">Exploded view <input type="range" id="v-explode" min="0" max="1" step="0.01" value="0"></label>
+      </div>
+      <div class="panel">
+        <h3>Modules</h3>
+        <div class="mods" id="v-mods"></div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ============================================================ DRAWINGS -->
+<section data-route="drawings" hidden class="wide">
+  <h1>2D technical drawings</h1>
+  <p class="lead">Fifteen A3 sheets drawn by script from the design data: general arrangement, sections, ring and deck plans, the greenhouse, systems schematics, the shield build-up and the propulsion module. All are dimensioned in metres with ISO line weights, scale bars, section markers and a title block. Each sheet passed an automatic layout check for overlapping or clipped text.</p>
+  <div class="dw">
+    <div class="dw-list" id="dw-list" role="listbox" aria-label="Drawing sheets"></div>
+    <div class="dw-main">
+      <div class="dw-bar"><b id="dw-title"></b><span id="dw-scale"></span>
+        <span class="sp"></span>
+        <button id="dw-out" aria-label="Zoom out">−</button><button id="dw-in" aria-label="Zoom in">+</button><button id="dw-fit">Fit</button>
+        <a id="dw-open" href="#" target="_blank" rel="noopener">Open SVG</a>
+      </div>
+      <div class="dw-view" id="dw-view"><img id="dw-img" alt="" draggable="false"></div>
+    </div>
+  </div>
+  <p class="cap">The vector PDFs (single sheets and a 15-page set) are in the project folder under <code>drawings/</code>, made by <code>calc/drawings.py</code>.</p>
+</section>
+
+<!-- ============================================================ STRUCTURE -->
+<section data-route="structure" hidden>
+  <h1>Structural engineering</h1>
+  <p class="lead">Each ring spins <b data-k="ringMass"></b> at <b data-k="vtube"></b>. The ring is self-supporting in hoop tension: the shield's centrifugal load is a <b data-k="hoop"></b> ring force carried by aluminium belts, which cost only a few per cent of ring mass at this low rim speed. Spokes carry little in spin; they matter under thrust.</p>
+  <h2>Finite-element check of the ring cross-section</h2>
+  <p>A 2 m slice of the ring tube, modelled as a plane frame with <b data-k="feEls"></b> beam elements, carries its own weight, the decks and the shield water at 1 g. Case A hangs everything on the hull frames; case B adds a 6 mm annular web plate at every frame, turning the 6 m shield into a deep ring frame.</p>
+  <div class="fe">
+    <div class="fe-ctrl">
+      <div class="seg" id="fe-case" role="group" aria-label="Load case"></div>
+      <label class="slider">Deflection shown ×<span id="fe-xv">100</span><input type="range" id="fe-x" min="0" max="400" step="10" value="100"></label>
+    </div>
+    <div class="chart" id="fe-plot" style="--h:420px"></div>
+    <div class="bars" id="fe-bars"></div>
+  </div>
+  <div class="sheets" data-sheets="STR-01 STR-03 STR-02"></div>
+</section>
+
+<!-- ============================================================ GRAVITY -->
+<section data-route="gravity" hidden>
+  <h1>Artificial gravity</h1>
+  <p class="lead">Spin gives apparent gravity a = ω²r. People adapt to about 2 rpm without trouble, so 1 g needs a radius of at least <b data-k="Rreq"></b>. The floor of deck 1 is at <b data-k="R"></b>: <b data-k="rpm"></b>, one turn every <b data-k="period"></b>.</p>
+  <div class="gcalc">
+    <div class="panel">
+      <h3>Try a design</h3>
+      <div class="seg" id="gr-g" role="group" aria-label="Gravity level"></div>
+      <label class="slider">Spin rate <b id="gr-rpmv"></b><input type="range" id="gr-rpm" min="0.5" max="6" step="0.05" value="2"></label>
+      <div class="stats small" id="gr-out"></div>
+      <p class="verdict" id="gr-verdict"></p>
+    </div>
+    <div class="chart" id="gr-chart" style="--h:320px"></div>
+  </div>
+  <h2>Why 1 g and not 0.8 or 0.5</h2>
+  <p>There are no human data at 0.5 to 0.8 g over months, let alone pregnancies and childhoods. Rodent data show bone and muscle loss scale with reduced loading. For a population that will conceive and raise about ten generations in flight, only 1 g is evidence-based, so the residential ring gets it. The agricultural ring uses the same radius so both rings share structure, tooling and spare parts.</p>
+  <div class="scroll"><table class="data" id="gr-trade"></table></div>
+  <h2>Gravity on each deck</h2>
+  <div class="bars" id="gr-decks"></div>
+  <div class="sheets" data-sheets="AG-01"></div>
+</section>
+
+<!-- ============================================================ HABITATION -->
+<section data-route="habitation" hidden>
+  <h1>Human habitation</h1>
+  <p class="lead">The residential ring has five decks in a 24 m tube, <b data-k="netArea"></b> of usable floor: <b data-k="perPerson"></b> per person at 1,000 people. It is laid out as twelve neighbourhoods, each a fire and pressure compartment. Deck 1, the outermost, has full gravity and the bilge water below it, so it holds the hospital, nurseries and heavy workshops.</p>
+  <div class="ringwrap">
+    <div class="ring2d" id="hb-ring"></div>
+    <div class="panel" id="hb-detail"><h3>Select a bay</h3><p>Each wedge is one sector on one deck. Its colours show how the floor is shared.</p></div>
+  </div>
+  <div class="legend" id="hb-legend"></div>
+  <h2>Population and genetics</h2>
+  <p>A managed population was simulated over 320 years with 300 random runs. It stays between <b data-k="popMin"></b> and <b data-k="popMax"></b> people. Without equalised family sizes the effective population would fall to about <b data-k="NeRand"></b>, below the threshold for keeping genetic diversity over centuries.</p>
+  <div class="chart" id="hb-pop" style="--h:260px"></div>
+  <p class="cap">Population over the voyage: median run, the band holding 90 % of runs, and the planned path.</p>
+  <h2>Age structure at steady state</h2>
+  <div class="pyr" id="hb-pyr"></div>
+  <div class="sheets" data-sheets="POP-01 HAB-01 NUT-01"></div>
+</section>
+
+<!-- ============================================================ AGRICULTURE -->
+<section data-route="agriculture" hidden>
+  <h1>Agriculture and food production</h1>
+  <p class="lead">Feeding 1,000 people takes <b data-k="Acrop"></b> of lit growing area in two-tier racks, filling <b data-k="agFill"></b> of the agricultural ring. Thirteen crops supply <b data-k="kcal"></b> per person per day with protein at 1.25 times the recommended intake. Every sector is a biosecure unit with its own air, nutrient loops and airlocks.</p>
+  <div class="ringwrap">
+    <div class="ring2d" id="ag-ring"></div>
+    <div class="panel" id="ag-detail"><h3>Select a bay</h3><p>Crops fill whole sectors in sequence. Select a bay for its crops and area.</p><p><a class="btn" href="#model" data-view="D">Open the greenhouse deck in 3D</a></p></div>
+  </div>
+  <h2>Crop plan</h2>
+  <div class="scroll"><table class="data" id="ag-crops"></table></div>
+  <p class="cap">Lighting dominates: <b data-k="Plight"></b> at 3.0 µmol/J. Every 10 % gain in LED efficacy saves about 0.9 MW. Drawings G1K-D07 (greenhouse sector) and G1K-D06 (ring section) show the racks to scale.</p>
+  <div class="sheets" data-sheets="AGR-01 AGR-02 HAB-02"></div>
+</section>
+
+<!-- ============================================================ LIFE SUPPORT -->
+<section data-route="life-support" hidden>
+  <h1>Life support</h1>
+  <p class="lead">Crops are the primary air system. Physicochemical plants of the ISS type, sized so that either ring alone can carry all 1,200 people of surge capacity, trim the balance and take over when crops fail. Carbon dioxide, not oxygen, is the fast failure: with all scrubbing off it reaches the 5,000 ppm limit in <b data-k="t5000"></b>, while the oxygen in the air lasts <b data-k="tO2"></b>.</p>
+  <h2>Oxygen loop, kg per day</h2>
+  <div class="loop" id="ls-o2"></div>
+  <h2>If every CO₂ scrubber stopped</h2>
+  <div class="chart" id="ls-co2" style="--h:240px"></div>
+  <p class="cap">Residential-ring CO₂ with no removal at all. In practice 14 regenerable amine units per ring each carry 15 % of the load, so a ring needs 7 running; the chance that one ring is short at any moment is <b data-k="pShort"></b>.</p>
+  <div class="sheets" data-sheets="ECL-01 ECL-02"></div>
+</section>
+
+<!-- ============================================================ WATER -->
+<section data-route="water" hidden>
+  <h1>Water management</h1>
+  <p class="lead">The ship processes about <b data-k="waterProc"></b> of water a day. Three quarters of it is crop transpiration, condensed by the air plants as the purest stream on board and polished into drinking water. After brine drying, true losses are about <b data-k="waterLoss"></b>. The radiation shield is the ship's reservoir: <b data-k="shieldWater"></b> of water, centuries of make-up.</p>
+  <div class="flows" id="wa-flows"></div>
+  <div class="sheets" data-sheets="WAT-01"></div>
+</section>
+
+<!-- ============================================================ WASTE -->
+<section data-route="waste" hidden>
+  <h1>Waste management and recycling</h1>
+  <p class="lead">Every waste stream ends as carbon dioxide, water, plant nutrients or manufacturing feedstock. Supercritical water oxidation is the last step for anything biology cannot break down, which guarantees the carbon loop closes and destroys pathogens. Only about 1.6 kg a day of slag and composites leaves the loops; it is packed into the core as extra shielding.</p>
+  <div id="ws-streams"></div>
+  <div class="sheets" data-sheets="WST-01"></div>
+</section>
+
+<!-- ============================================================ RADIATION -->
+<section data-route="radiation" hidden>
+  <h1>Radiation protection</h1>
+  <p class="lead">Between the stars there is no Sun to sweep away galactic cosmic rays, and they are too energetic for thin shields: in aluminium, fragments can even raise the dose. Only depth comparable to Earth's atmosphere restores near-terrestrial levels. The residential ring gets <b data-k="sigma"></b> for <b data-k="dose"></b>, a dose like a radiation worker's, not a city's.</p>
+  <div class="gcalc">
+    <div class="panel">
+      <h3>Shield depth</h3>
+      <label class="slider">Water-equivalent depth <b id="rd-xv"></b><input type="range" id="rd-x" min="0" max="1200" step="5"></label>
+      <div class="stats small" id="rd-out"></div>
+    </div>
+    <div class="chart" id="rd-curve" style="--h:300px"></div>
+  </div>
+  <h2>Shield build-up, inside to outside</h2>
+  <div class="layers" id="rd-layers"></div>
+  <p class="cap">Solar particle events are stopped in the first 30 to 60 g/cm², so the whole habitat is a storm shelter. Drawing G1K-D13 shows the layers to scale.</p>
+  <div class="sheets" data-sheets="RAD-01"></div>
+</section>
+
+<!-- ============================================================ THERMAL -->
+<section data-route="thermal" hidden>
+  <h1>Thermal management</h1>
+  <p class="lead">Interstellar space is a 2.7 K sink, so the task is controlled rejection, not cooling. Each ring rejects its own heat through part of its own spinning shield skin, so no rotary fluid joint is needed. The rest is under insulation. The shield water is a huge thermal buffer: with all power lost, the residential ring cools by 1 K in <b data-k="buf"></b>.</p>
+  <div class="bars" id="th-bars"></div>
+  <div class="sheets" data-sheets="THR-01 PRP-03"></div>
+</section>
+
+<!-- ============================================================ ENERGY -->
+<section data-route="energy" hidden>
+  <h1>Energy systems</h1>
+  <p class="lead">Average demand is <b data-k="Pavg"></b>, <b data-k="Ppeak"></b> at peak. Four fission units of <b data-k="unit"></b> with closed Brayton conversion give one unit of redundancy at peak, and a fifth is carried cold. Crop lighting is the largest load and the first one shed: plants tolerate days of darkness. Life support, medical and computing are never shed.</p>
+  <div class="bars" id="en-loads"></div>
+  <p class="cap">Loads marked critical are on the protected bus.</p>
+  <div class="sheets" data-sheets="POW-01 POW-02"></div>
+</section>
+
+<!-- ============================================================ PROPULSION -->
+<section data-route="propulsion" hidden>
+  <h1>Propulsion</h1>
+  <p class="lead">No existing engine can do this. Chemical, nuclear-thermal and nuclear-electric rockets would take tens of thousands of years. The baseline is pulsed inertial-confinement fusion burning deuterium and helium-3 through a magnetic nozzle at <b data-k="ve"></b> exhaust speed. Fusion ignition was shown at NIF in 2022; a fusion rocket has never been built. The aft interface is propulsion-agnostic, so the habitat design stands whatever engine is eventually fitted.</p>
+  <h2>Trip time by propulsion architecture</h2>
+  <div class="bars log" id="pr-compare"></div>
+  <h2>Mission scenarios</h2>
+  <div class="seg" id="pr-scen" role="group" aria-label="Scenario"></div>
+  <div class="stats small" id="pr-scen-out"></div>
+  <div class="chart" id="pr-traj" style="--h:260px"></div>
+  <h2>Why the ship is 4.9 km long</h2>
+  <p>The engine radiates <b data-k="Prad"></b> of neutrons and X-rays in every direction. A carbon-carbon shadow shield at 2,000 K can re-radiate only so much per square metre, which fixes it <b data-k="Ls"></b> ahead of the engine; everything forward sits in its shadow. The engine's drivers reject <b data-k="Qeng"></b> of waste heat through <b data-k="Aengrad"></b> of liquid-droplet radiators along the truss.</p>
+  <div class="sheets" data-sheets="PRP-01 PRP-02 PRP-03"></div>
+</section>
+
+<!-- ============================================================ MANUFACTURING -->
+<section data-route="manufacturing" hidden>
+  <h1>Manufacturing and maintenance</h1>
+  <p class="lead">Nothing can be ordered from Earth. About 2 % of the ship's 60 kt of equipment is replaced each year, so the ship makes about 1,200 t of parts a year, recycling 90 % of the old material. The hardest item is advanced microelectronics: the ship carries three full replacement sets of every critical controller and a 1 µm-class line for simple robust parts. Knowledge is treated as a maintained system: apprenticeship in every trade and complete archives in three data centres.</p>
+  <div id="mn-body"></div>
+  <h2>Calculation sheet</h2>
+  <div class="sheets" data-sheets="MNT-01"></div>
+</section>
+
+<!-- ============================================================ CALCULATIONS -->
+<section data-route="calculations" hidden>
+  <h1>Engineering calculations</h1>
+  <p class="lead">All <b id="ca-n"></b> calculation sheets, in SI units. Each lists its inputs with their source and status (data, requirement, design choice or assumption), the governing equations, assumptions, results, interpretation and uncertainty. They are produced by the Python engine in <code>calc/g1k</code> (<code>python calc/run_all.py</code>), which also writes the drawings' and this site's data, so every figure here comes from one source.</p>
+  <label class="search">Filter sheets <input type="search" id="ca-q" placeholder="e.g. shield, crop, hoop" autocomplete="off"></label>
+  <div class="sheets" id="ca-list"></div>
+</section>
+
+<!-- ============================================================ DECISIONS -->
+<section data-route="decisions" hidden>
+  <h1>Engineering decision log</h1>
+  <p class="lead">Every major choice, the alternatives that lost and why. The sheet column links to the calculation that supports the decision.</p>
+  <div class="scroll"><table class="data stack" id="dc-log"></table></div>
+  <h2>Unresolved items</h2>
+  <div class="scroll"><table class="data stack" id="dc-open"></table></div>
+</section>
+
+<!-- ============================================================ RISKS -->
+<section data-route="risks" hidden>
+  <h1>Risks and limitations</h1>
+  <p class="lead">The three highest risks are all propulsion. The habitat half of the ship is built from demonstrated or nearly demonstrated technology; the engine, its fuel supply and its radiators are not. Select a cell of the matrix to filter the register.</p>
+  <div class="rk">
+    <div class="matrix" id="rk-matrix"></div>
+    <div class="scroll"><table class="data stack" id="rk-table"></table></div>
+  </div>
+  <h2>Technology readiness</h2>
+  <div class="bars" id="rk-trl"></div>
+  <h2>Limits of this study</h2>
+  <ul class="limits">
+    <li>The dose model is a two-term fit calibrated to free space, an airliner and sea level, not a transport code such as HZETRN. Shield mass is very sensitive to its deep attenuation length.</li>
+    <li>Crop yields are NASA and Utah State chamber results at small scale. No closed ecosystem has fed people for more than about a year (Lunar Palace 1, BIOS-3).</li>
+    <li>The finite-element check is a 2D plane frame of one tube slice; spokes, bulkheads, openings and fatigue under centuries of thermal cycling are assessed by hand only.</li>
+    <li>Fusion engine mass, driver efficiency and target gain are assumed. The mass closure is only as good as those assumptions; the dashboard shows how far they move it.</li>
+    <li>Social, governance and psychological stability over ten generations are named as risks with mitigations; they cannot be engineered to a margin.</li>
+  </ul>
+  <div class="sheets" data-sheets="RSK-01 TRL-01"></div>
+</section>
+</main>
+</div>
+
+<div class="tip" id="tip" role="status" hidden></div>
+<footer class="foot"><p>GENESIS-1000 engineering study. Data generated <span id="gen"></span> by <code>calc/run_all.py</code>. Conceptual design: every figure is a calculated estimate with the assumptions stated in its sheet.</p></footer>
+
+<script src="data/design.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

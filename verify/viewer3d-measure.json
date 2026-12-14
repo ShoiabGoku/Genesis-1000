@@ -1,0 +1,15 @@
+{
+ "how": "Captured in the browser with window.__G1K3D.measure() on the #model section of the site (bounding boxes of the built meshes, world metres). Re-capture after any change to site/js/viewer3d.js.",
+ "captured": "2026-12-14",
+ "measure": {
+  "length": 4866.582031255961,
+  "x_min": -5.9604645663569045e-9,
+  "x_max": 4866.58203125,
+  "ring_diameter": 466.9373474121094,
+  "deck1_radius": 224.0000080241625,
+  "ringH_x": 300,
+  "ringA_x": 640,
+  "shadow_r": 157.5,
+  "tankfarm_r": 150.8000030517578
+ }
+}
